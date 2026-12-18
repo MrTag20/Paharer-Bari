@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Compass, Phone, Menu, X, ArrowRight } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
-export default function Header({ onOpenAiChat }) {
+export default function Header({ onNavigateHome }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -32,10 +32,15 @@ export default function Header({ onOpenAiChat }) {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigateHome) {
+      onNavigateHome();
     }
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 50);
   };
 
   return (
@@ -55,24 +60,28 @@ export default function Header({ onOpenAiChat }) {
             className="flex items-center gap-2.5 group"
           >
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
+              className={`w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center transition-all bg-white ${
                 isScrolled
-                  ? 'bg-[#087FCB] text-white shadow-md shadow-[#087FCB]/20'
-                  : 'bg-white text-[#087FCB] shadow-lg shadow-black/20'
+                  ? 'shadow-md shadow-[#087FCB]/15 border border-slate-100'
+                  : 'shadow-lg shadow-black/20'
               }`}
             >
-              <Compass className="w-6 h-6 transition-transform group-hover:rotate-45 duration-300" />
+              <img
+                src={siteConfig.business.logo}
+                alt={siteConfig.business.name}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <span
-                className={`font-sans text-xl sm:text-2xl font-bold tracking-tight block leading-tight ${
+                className={`font-sans text-lg sm:text-xl xl:text-2xl font-bold tracking-tight block leading-tight whitespace-nowrap ${
                   isScrolled ? 'text-[#062B50]' : 'text-white'
                 }`}
               >
                 {siteConfig.business.name}
               </span>
               <span
-                className={`text-[10px] tracking-widest uppercase block font-medium ${
+                className={`hidden sm:block text-[10px] tracking-wider uppercase font-medium truncate max-w-[180px] xl:max-w-none ${
                   isScrolled ? 'text-slate-500' : 'text-slate-200'
                 }`}
               >
@@ -82,7 +91,7 @@ export default function Header({ onOpenAiChat }) {
           </a>
 
           {/* ── Desktop Navigation Links ── */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             {siteConfig.navigation.map((item) => {
               const isActive = activeSection === item.href.replace('#', '');
               return (
@@ -90,7 +99,7 @@ export default function Header({ onOpenAiChat }) {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     isScrolled
                       ? isActive
                         ? 'text-[#087FCB] bg-[#EAF6FF] font-semibold'
@@ -107,29 +116,30 @@ export default function Header({ onOpenAiChat }) {
           </nav>
 
           {/* ── Desktop Action Elements: Phone & CTA ── */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
             <a
               href={`tel:${siteConfig.contact.phoneClean}`}
-              className={`flex items-center gap-2 text-sm font-semibold transition-colors ${
+              className={`flex items-center gap-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
                 isScrolled ? 'text-[#062B50] hover:text-[#087FCB]' : 'text-white hover:text-[#EAF6FF]'
               }`}
             >
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                   isScrolled ? 'bg-[#EAF6FF] text-[#087FCB]' : 'bg-white/15 text-white'
                 }`}
               >
                 <Phone className="w-3.5 h-3.5" />
               </div>
-              <span>{siteConfig.contact.phone}</span>
+              <span className="hidden xl:inline">{siteConfig.contact.phone}</span>
+              <span className="xl:hidden">Call Now</span>
             </a>
 
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-white text-sm font-semibold shadow-md shadow-[#087FCB]/25 hover:shadow-lg hover:shadow-[#087FCB]/30 transition-all duration-200 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 xl:px-5 py-2.5 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-white text-xs xl:text-sm font-semibold whitespace-nowrap shadow-md shadow-[#087FCB]/25 hover:shadow-lg hover:shadow-[#087FCB]/30 transition-all duration-200 active:scale-95"
             >
-              <span>Plan Your Trip</span>
+              <span>Book Stay</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -176,7 +186,7 @@ export default function Header({ onOpenAiChat }) {
             ))}
           </nav>
 
-          <div className="pt-5 mt-4 border-t border-slate-100 space-y-3">
+          <div className="pt-5 mt-4 border-t border-slate-100 space-y-2.5">
             <a
               href={`tel:${siteConfig.contact.phoneClean}`}
               className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium"
@@ -185,12 +195,22 @@ export default function Header({ onOpenAiChat }) {
               <span>{siteConfig.contact.phone}</span>
             </a>
 
+            {siteConfig.contact.secondaryPhone && (
+              <a
+                href={`tel:${siteConfig.contact.secondaryPhoneClean}`}
+                className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium"
+              >
+                <Phone className="w-4 h-4 text-[#087FCB]" />
+                <span>{siteConfig.contact.secondaryPhone}</span>
+              </a>
+            )}
+
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
               className="block w-full py-3 text-center rounded-xl bg-[#087FCB] text-white font-semibold text-sm shadow-md shadow-[#087FCB]/20"
             >
-              Plan Your Trip
+              Book Your Stay
             </a>
           </div>
         </div>

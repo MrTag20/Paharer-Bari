@@ -34,8 +34,14 @@ export default function Packages({ onSelectPackageForBooking }) {
           </p>
         </div>
 
-        {/* ── Responsive Packages Grid (4 on Desktop, 2 on Tablet, 1 on Mobile) ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        {/* ── Responsive Packages Grid (centered when 1 package) ── */}
+        <div
+          className={
+            packagesSection.packages.length === 1
+              ? 'max-w-md mx-auto grid grid-cols-1 gap-6'
+              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6'
+          }
+        >
           {packagesSection.packages.map((pkg) => (
             <div
               key={pkg.id}
@@ -90,6 +96,11 @@ export default function Packages({ onSelectPackageForBooking }) {
                     <span className="font-sans text-base sm:text-lg font-bold text-[#087FCB]">
                       {pkg.price}
                     </span>
+                    {pkg.priceUnit && (
+                      <span className="text-[11px] text-slate-500 ml-1 font-medium">
+                        {pkg.priceUnit}
+                      </span>
+                    )}
                   </div>
 
                   <button

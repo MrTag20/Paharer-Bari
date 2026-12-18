@@ -10,8 +10,9 @@ export default function Contact({ prefilledDestination }) {
     email: '',
     phone: '',
     destination: '',
+    customDestination: '',
     travelDate: '',
-    travellersCount: '2 Travellers',
+    travellersCount: '',
   });
 
   const [errors, setErrors] = useState({});
@@ -27,16 +28,14 @@ export default function Contact({ prefilledDestination }) {
   const validate = () => {
     const newErrors = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Please enter your full name';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Please enter your email address';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    if (formData.email.trim() && !/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address';
     }
     if (!formData.phone.trim()) {
       newErrors.phone = 'Please enter your contact phone number';
     }
-    if (!formData.destination) {
-      newErrors.destination = 'Please choose a destination';
+    if (!formData.travellersCount) {
+      newErrors.travellersCount = 'Please select number of travellers';
     }
     return newErrors;
   };
@@ -70,16 +69,22 @@ export default function Contact({ prefilledDestination }) {
       email: '',
       phone: '',
       destination: '',
+      customDestination: '',
       travelDate: '',
-      travellersCount: '2 Travellers',
+      travellersCount: '',
     });
     setIsSubmitted(false);
     setErrors({});
   };
 
+  const chosenDestination =
+    formData.destination === 'Custom'
+      ? formData.customDestination.trim() || 'Custom Stay'
+      : formData.destination;
+
   const whatsappDirectUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    formData.destination
-      ? `Hello ${business.name}, I would like to inquire about the ${formData.destination} package for ${formData.travellersCount}.`
+    chosenDestination
+      ? `Hello ${business.name}, I would like to inquire about ${chosenDestination} for ${formData.travellersCount || 'my trip'}.`
       : contact.whatsappDefaultMessage
   )}`;
 
@@ -126,18 +131,27 @@ export default function Contact({ prefilledDestination }) {
 
               {/* Contact Information List */}
               <div className="space-y-4 text-xs sm:text-sm">
-                <a
-                  href={`tel:${contact.phoneClean}`}
-                  className="flex items-start gap-3 group hover:text-[#1599ED] transition-colors"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-white/10 group-hover:bg-[#087FCB] text-white flex items-center justify-center shrink-0 transition-colors">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="text-[11px] text-slate-400 block">Call Us Directly</span>
-                    <span className="font-semibold">{contact.phone}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold">
+                      <a href={`tel:${contact.phoneClean}`} className="hover:text-[#1599ED] transition-colors">
+                        {contact.phone}
+                      </a>
+                      {contact.secondaryPhone && (
+                        <>
+                          <span className="text-slate-500">&amp;</span>
+                          <a href={`tel:${contact.secondaryPhoneClean}`} className="hover:text-[#1599ED] transition-colors">
+                            {contact.secondaryPhone}
+                          </a>
+                        </>
+                      )}
+                    </div>
                   </div>
-                </a>
+                </div>
 
                 <a
                   href={whatsappDirectUrl}
@@ -166,6 +180,20 @@ export default function Contact({ prefilledDestination }) {
                     <span className="font-semibold">{contact.email}</span>
                   </div>
                 </a>
+
+                {contact.homestayLocation && (
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-slate-400 block">Homestay Location</span>
+                      <span className="text-xs text-slate-200 leading-snug block font-medium">
+                        {contact.homestayLocation}
+                      </span>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0">
@@ -205,7 +233,11 @@ export default function Contact({ prefilledDestination }) {
                   Enquiry Received!
                 </h4>
                 <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formData.fullName}</strong>. Your customized travel inquiry for <strong>{formData.destination}</strong> has been logged in demo mode. Our senior tour designer would contact you within 2 hours.
+                  Thank you, <strong>{formData.fullName}</strong>. Your stay enquiry
+                  {chosenDestination ? (
+                    <> for <strong>{chosenDestination}</strong></>
+                  ) : null}{' '}
+                  ({formData.travellersCount}) has been received. Our team will reach out shortly.
                 </p>
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
@@ -251,17 +283,17 @@ export default function Contact({ prefilledDestination }) {
                     )}
                   </div>
 
-                  {/* Email Address */}
+                  {/* Email Address (Optional) */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-2 uppercase tracking-wider">
-                      Email Address *
+                      Email Address
                     </label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="e.g. john@example.com"
+                      placeholder="e.g. name@example.com (optional)"
                       className={`w-full px-4 py-3 rounded-xl border text-sm transition-all focus:outline-none ${
                         errors.email
                           ? 'border-red-400 bg-red-50/30'
@@ -297,30 +329,34 @@ export default function Contact({ prefilledDestination }) {
                     )}
                   </div>
 
-                  {/* Destination Dropdown */}
+                  {/* Destination Dropdown (Optional) */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-2 uppercase tracking-wider">
-                      Preferred Destination *
+                      Preferred Package / Destination
                     </label>
                     <select
                       name="destination"
                       value={formData.destination}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm transition-all focus:outline-none bg-white ${
-                        errors.destination
-                          ? 'border-red-400 bg-red-50/30'
-                          : 'border-slate-200 focus:border-[#087FCB] focus:ring-1 focus:ring-[#087FCB]'
-                      }`}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm transition-all focus:outline-none focus:border-[#087FCB] focus:ring-1 focus:ring-[#087FCB] bg-white"
                     >
-                      <option value="">Select Destination</option>
+                      <option value="">Select Package (Optional)</option>
                       {contactSection.destinationsList.map((dest) => (
                         <option key={dest} value={dest}>
                           {dest}
                         </option>
                       ))}
                     </select>
-                    {errors.destination && (
-                      <span className="text-[11px] text-red-500 mt-1 block">{errors.destination}</span>
+
+                    {formData.destination === 'Custom' && (
+                      <input
+                        type="text"
+                        name="customDestination"
+                        value={formData.customDestination}
+                        onChange={handleChange}
+                        placeholder="Write your custom destination or plan..."
+                        className="mt-2.5 w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm transition-all focus:outline-none focus:border-[#087FCB] focus:ring-1 focus:ring-[#087FCB]"
+                      />
                     )}
                   </div>
                 </div>
@@ -340,22 +376,30 @@ export default function Contact({ prefilledDestination }) {
                     />
                   </div>
 
-                  {/* Number of Travellers */}
+                  {/* Number of Travellers (Required) */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-2 uppercase tracking-wider">
-                      Number of Travellers
+                      Number of Travellers *
                     </label>
                     <select
                       name="travellersCount"
                       value={formData.travellersCount}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm transition-all focus:outline-none focus:border-[#087FCB] focus:ring-1 focus:ring-[#087FCB] bg-white"
+                      className={`w-full px-4 py-3 rounded-xl border text-sm transition-all focus:outline-none bg-white ${
+                        errors.travellersCount
+                          ? 'border-red-400 bg-red-50/30'
+                          : 'border-slate-200 focus:border-[#087FCB] focus:ring-1 focus:ring-[#087FCB]'
+                      }`}
                     >
-                      <option value="Solo Explorer">Solo Explorer</option>
+                      <option value="">Select Number of Travellers</option>
+                      <option value="1 Traveller (Solo)">1 Traveller (Solo)</option>
                       <option value="2 Travellers (Couple)">2 Travellers (Couple)</option>
                       <option value="3-5 Travellers (Family)">3-5 Travellers (Family)</option>
                       <option value="6+ Travellers (Group)">6+ Travellers (Group)</option>
                     </select>
+                    {errors.travellersCount && (
+                      <span className="text-[11px] text-red-500 mt-1 block">{errors.travellersCount}</span>
+                    )}
                   </div>
                 </div>
 

@@ -11,10 +11,11 @@
 }
 
 @layer base {
-  html {
+  html, body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: var(--color-brand-text);
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6, .font-heading {

@@ -11,87 +11,97 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import LegalPage from './components/LegalPage';
+import NotFoundPage from './components/NotFoundPage';
+
+const VALID_SECTION_HASHES = new Set([
+  '',
+  '#home',
+  '#why-us',
+  '#packages',
+  '#services',
+  '#memories',
+  '#contact',
+]);
+
+function resolveRoute() {
+  const { pathname, hash } = window.location;
+  if (pathname !== '/' && pathname !== '/index.html') {
+    return '404';
+  }
+  if (hash === '#privacy-policy') return 'privacy';
+  if (hash === '#terms-and-conditions') return 'terms';
+  if (hash && !VALID_SECTION_HASHES.has(hash)) return '404';
+  return 'home';
+}
 
 export default function App() {
   const [selectedDestinationForBooking, setSelectedDestinationForBooking] = useState('');
-  const [legalPage, setLegalPage] = useState(() => {
-    if (window.location.hash === '#privacy-policy') return 'privacy';
-    if (window.location.hash === '#terms-and-conditions') return 'terms';
-    return null;
-  });
+  const [route, setRoute] = useState(resolveRoute);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === '#privacy-policy') {
-        setLegalPage('privacy');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (window.location.hash === '#terms-and-conditions') {
-        setLegalPage('terms');
+    const syncRoute = () => {
+      const next = resolveRoute();
+      setRoute(next);
+      if (next !== 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
+  useEffect(() => {
+    if (route === 'privacy') {
+      document.title = 'Privacy Policy — Paharer Bari | Darjeeling Homestay';
+    } else if (route === 'terms') {
+      document.title = 'Terms & Conditions — Paharer Bari | Darjeeling Homestay';
+    } else if (route === '404') {
+      document.title = '404 Page Not Found — Paharer Bari';
+    } else {
+      document.title = 'Paharer Bari — Darjeeling Homestay | Find Your Peace, In Your Paharer Bari.';
+    }
+  }, [route]);
+
   const handleOpenLegalPage = (page) => {
-    setLegalPage(page);
+    setRoute(page);
     window.location.hash = page === 'privacy' ? '#privacy-policy' : '#terms-and-conditions';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavigateHome = () => {
-    if (legalPage) {
-      setLegalPage(null);
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-  };
-
-  const handleSelectPackage = (destinationName) => {
-    setSelectedDestinationForBooking(destinationName);
+    setRoute('home');
+    window.history.replaceState(null, '', '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#172B45] font-sans antialiased relative selection:bg-[#087FCB] selection:text-white">
-      {/* ── SECTION 01: HEADER / NAVIGATION ── */}
+    <div className="min-h-screen bg-white text-[#172B45] font-sans antialiased relative selection:bg-[#087FCB] selection:text-white overflow-x-hidden">
       <Header onNavigateHome={handleNavigateHome} />
 
       <main>
-        {legalPage ? (
-          <LegalPage page={legalPage} onBack={handleNavigateHome} />
+        {route === 'privacy' || route === 'terms' ? (
+          <LegalPage page={route} onBack={handleNavigateHome} />
+        ) : route === '404' ? (
+          <NotFoundPage onBack={handleNavigateHome} />
         ) : (
           <>
-            {/* ── SECTION 02: HERO SECTION ── */}
             <Hero />
-
-            {/* ── SECTION 03: TRUST STATISTICS ── */}
             <TrustStats />
-
-            {/* ── SECTION 04: WHY STAY WITH US ── */}
             <WhyChooseUs />
-
-            {/* ── SECTION 05: HOMESTAY PACKAGE (with Details Modal) ── */}
-            <Packages onSelectPackageForBooking={handleSelectPackage} />
-
-            {/* ── SECTION 06: OUR SERVICES ── */}
+            <Packages onSelectPackageForBooking={setSelectedDestinationForBooking} />
             <Services />
-
-            {/* ── SECTION 07: OUR MEMORIES (with Lightbox) ── */}
             <Memories />
-
-            {/* ── SECTION 08: CUSTOMER TESTIMONIALS ── */}
             <Testimonials />
-
-            {/* ── SECTION 09: CONTACT / ENQUIRY FORM ── */}
             <Contact prefilledDestination={selectedDestinationForBooking} />
           </>
         )}
       </main>
 
-      {/* ── SECTION 10: FOOTER ── */}
       <Footer onOpenLegalPage={handleOpenLegalPage} onNavigateHome={handleNavigateHome} />
-
-      {/* ── FLOATING CALL & WHATSAPP BUTTONS ── */}
       <WhatsAppButton />
     </div>
   );

@@ -48,6 +48,32 @@ export default function Contact({ prefilledDestination }) {
     }
   };
 
+  const chosenDestination =
+    formData.destination === 'Custom'
+      ? formData.customDestination.trim() || 'Custom Stay'
+      : formData.destination;
+
+  const buildWhatsAppUrl = () => {
+    const lines = [
+      `Hello ${business.name}, I would like to enquire about a stay:`,
+      `• Name: ${formData.fullName.trim()}`,
+      `• Phone: ${formData.phone.trim()}`,
+    ];
+    if (formData.email.trim()) {
+      lines.push(`• Email: ${formData.email.trim()}`);
+    }
+    if (chosenDestination) {
+      lines.push(`• Package / Destination: ${chosenDestination}`);
+    }
+    if (formData.travelDate) {
+      lines.push(`• Travel Date: ${formData.travelDate}`);
+    }
+    if (formData.travellersCount) {
+      lines.push(`• Travellers: ${formData.travellersCount}`);
+    }
+    return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -56,11 +82,12 @@ export default function Contact({ prefilledDestination }) {
       return;
     }
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 700);
+    const whatsappUrl = buildWhatsAppUrl();
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -77,16 +104,13 @@ export default function Contact({ prefilledDestination }) {
     setErrors({});
   };
 
-  const chosenDestination =
-    formData.destination === 'Custom'
-      ? formData.customDestination.trim() || 'Custom Stay'
-      : formData.destination;
-
-  const whatsappDirectUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    chosenDestination
-      ? `Hello ${business.name}, I would like to inquire about ${chosenDestination} for ${formData.travellersCount || 'my trip'}.`
-      : contact.whatsappDefaultMessage
-  )}`;
+  const whatsappDirectUrl = formData.fullName.trim()
+    ? buildWhatsAppUrl()
+    : `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
+        chosenDestination
+          ? `Hello ${business.name}, I would like to inquire about ${chosenDestination} for ${formData.travellersCount || 'my trip'}.`
+          : contact.whatsappDefaultMessage
+      )}`;
 
   return (
     <section id="contact" className="py-12 sm:py-16 bg-white relative">
@@ -410,7 +434,7 @@ export default function Contact({ prefilledDestination }) {
                     disabled={isSubmitting}
                     className="w-full py-4 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-white font-semibold text-sm shadow-md shadow-[#087FCB]/20 hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-98 disabled:opacity-70"
                   >
-                    <span>{isSubmitting ? 'Sending Request...' : 'Send Enquiry'}</span>
+                    <span>{isSubmitting ? 'Opening WhatsApp...' : 'Send Enquiry on WhatsApp'}</span>
                     <Send className="w-4 h-4" />
                   </button>
                 </div>

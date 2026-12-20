@@ -22,8 +22,10 @@ export const siteConfig = {
   contact: {
     phone: "+91 75950 85091",
     secondaryPhone: "+91 75950 85092",
+    homestayPhone: "+91 75950 85093",
     phoneClean: "917595085091",
     secondaryPhoneClean: "917595085092",
+    homestayPhoneClean: "917595085093",
     whatsappNumber: "917595085091",
     whatsappDefaultMessage:
       "Hello Paharer Bari! I would like to enquire about booking a stay at your Darjeeling homestay.",
@@ -31,6 +33,8 @@ export const siteConfig = {
     supportEmail: "query@paharerbari.in",
     address: "Ashokenagar, Kalyangarh",
     homestayLocation: "Darjeeling, Bhutia Basti",
+    homestayMapUrl:
+      "https://www.google.com/maps/place/27%C2%B003'06.7%22N+88%C2%B015'57.0%22E/@27.0518659,88.2632628,17z/data=!3m1!4b1!4m4!3m3!8m2!3d27.0518659!4d88.2658377?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     officeHours: "Mon - Sun: 8:00 AM - 9:00 PM",
   },
 
@@ -141,6 +145,8 @@ export const siteConfig = {
         id: "pkg-darjeeling-homestay",
         name: "Paharer Bari Darjeeling Homestay",
         destination: "Darjeeling, Bhutia Basti",
+        mapUrl:
+          "https://www.google.com/maps/place/27%C2%B003'06.7%22N+88%C2%B015'57.0%22E/@27.0518659,88.2632628,17z/data=!3m1!4b1!4m4!3m3!8m2!3d27.0518659!4d88.2658377?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
         duration: "Per Day / Per Head",
         price: "₹1,099",
         priceUnit: "per day per head",

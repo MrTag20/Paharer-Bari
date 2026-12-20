@@ -69,11 +69,24 @@ export default function Packages({ onSelectPackageForBooking }) {
                   <span>{pkg.rating}</span>
                 </div>
 
-                {/* Destination Tag */}
-                <div className="absolute bottom-3 left-3 flex items-center gap-1 text-xs text-white/95 font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-[#1599ED]" />
-                  <span>{pkg.destination}</span>
-                </div>
+                {/* Destination Tag (clickable Google Maps link) */}
+                {pkg.mapUrl ? (
+                  <a
+                    href={pkg.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute bottom-3 left-3 flex items-center gap-1 text-xs text-white/95 hover:text-[#EAF6FF] font-medium underline underline-offset-2"
+                    title="View homestay location on Google Maps"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#1599ED] shrink-0" />
+                    <span>{pkg.destination}</span>
+                  </a>
+                ) : (
+                  <div className="absolute bottom-3 left-3 flex items-center gap-1 text-xs text-white/95 font-medium">
+                    <MapPin className="w-3.5 h-3.5 text-[#1599ED]" />
+                    <span>{pkg.destination}</span>
+                  </div>
+                )}
               </div>
 
               {/* Card Body with Clean Sans-Serif Fonts */}
@@ -152,9 +165,21 @@ export default function Packages({ onSelectPackageForBooking }) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 text-white">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded-full bg-[#087FCB] text-[10px] font-bold uppercase tracking-wider">
-                    {selectedPackage.destination}
-                  </span>
+                  {selectedPackage.mapUrl ? (
+                    <a
+                      href={selectedPackage.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-[10px] font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <MapPin className="w-3 h-3" />
+                      <span>{selectedPackage.destination}</span>
+                    </a>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded-full bg-[#087FCB] text-[10px] font-bold uppercase tracking-wider">
+                      {selectedPackage.destination}
+                    </span>
+                  )}
                   <span className="text-xs text-white/80 flex items-center gap-1">
                     <Clock className="w-3 h-3" /> {selectedPackage.duration}
                   </span>

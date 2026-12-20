@@ -174,6 +174,14 @@ export default function Contact({ prefilledDestination }) {
                         </>
                       )}
                     </div>
+                    {contact.homestayPhone && (
+                      <div className="mt-1 text-xs text-slate-300">
+                        <span className="text-slate-400">Homestay: </span>
+                        <a href={`tel:${contact.homestayPhoneClean}`} className="font-semibold text-white hover:text-[#1599ED] transition-colors">
+                          {contact.homestayPhone}
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -212,9 +220,20 @@ export default function Contact({ prefilledDestination }) {
                     </div>
                     <div>
                       <span className="text-[11px] text-slate-400 block">Homestay Location</span>
-                      <span className="text-xs text-slate-200 leading-snug block font-medium">
-                        {contact.homestayLocation}
-                      </span>
+                      {contact.homestayMapUrl ? (
+                        <a
+                          href={contact.homestayMapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-slate-200 hover:text-[#1599ED] leading-snug block font-medium underline underline-offset-2 transition-colors"
+                        >
+                          {contact.homestayLocation} (View Map)
+                        </a>
+                      ) : (
+                        <span className="text-xs text-slate-200 leading-snug block font-medium">
+                          {contact.homestayLocation}
+                        </span>
+                      )}
                     </div>
                   </div>
                 )}

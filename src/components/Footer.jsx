@@ -118,7 +118,19 @@ export default function Footer({ onOpenLegalPage, onNavigateHome }) {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#1599ED] shrink-0 mt-0.5" />
                   <span className="text-xs text-slate-300 leading-snug">
-                    <strong className="text-white font-medium">Homestay:</strong> {contact.homestayLocation}
+                    <strong className="text-white font-medium">Homestay:</strong>{' '}
+                    {contact.homestayMapUrl ? (
+                      <a
+                        href={contact.homestayMapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#1599ED] underline underline-offset-2 transition-colors"
+                      >
+                        {contact.homestayLocation}
+                      </a>
+                    ) : (
+                      contact.homestayLocation
+                    )}
                   </span>
                 </div>
               )}
@@ -137,6 +149,11 @@ export default function Footer({ onOpenLegalPage, onNavigateHome }) {
                   {contact.secondaryPhone && (
                     <a href={`tel:${contact.secondaryPhoneClean}`} className="hover:text-[#1599ED] transition-colors">
                       {contact.secondaryPhone}
+                    </a>
+                  )}
+                  {contact.homestayPhone && (
+                    <a href={`tel:${contact.homestayPhoneClean}`} className="hover:text-[#1599ED] transition-colors">
+                      {contact.homestayPhone} <span className="text-[11px] text-slate-400">(Homestay)</span>
                     </a>
                   )}
                 </div>

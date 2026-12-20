@@ -205,6 +205,16 @@ export default function Header({ onNavigateHome }) {
               </a>
             )}
 
+            {siteConfig.contact.homestayPhone && (
+              <a
+                href={`tel:${siteConfig.contact.homestayPhoneClean}`}
+                className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium"
+              >
+                <Phone className="w-4 h-4 text-[#087FCB]" />
+                <span>{siteConfig.contact.homestayPhone} (Homestay)</span>
+              </a>
+            )}
+
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}

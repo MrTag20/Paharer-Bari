@@ -30,7 +30,7 @@ export default function Hero() {
   )}`;
 
   return (
-    <section id="home" className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+    <section id="home" className="relative min-h-[75vh] sm:min-h-[90vh] flex items-center overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-20">
       {/* ── Automated Background Image Slider ── */}
       <div className="absolute inset-0 z-0">
         {slides.map((imgUrl, index) => (
@@ -65,47 +65,47 @@ export default function Hero() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-5 drop-shadow-md">
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-3 sm:mb-5 drop-shadow-md">
               {hero.headline}
             </h1>
 
-            {/* Description */}
-            <p className="text-base sm:text-lg text-white/95 font-normal leading-relaxed max-w-xl mx-auto sm:mx-0 mb-8 drop-shadow-sm">
+            {/* Description (2 lines on mobile only, full text on tablet & desktop) */}
+            <p className="text-sm sm:text-lg text-white/95 font-normal leading-relaxed max-w-xl mx-auto sm:mx-0 mb-16 sm:mb-8 drop-shadow-sm line-clamp-2 sm:line-clamp-none">
               {hero.description}
             </p>
 
-            {/* Responsive Action Buttons: Explore, WhatsApp, Call */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-3">
+            {/* Responsive Action Buttons: Compact on mobile, full-size on tablet & desktop */}
+            <div className="flex flex-row flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-4 sm:mb-0">
               <a
                 href="#packages"
                 onClick={scrollToPackages}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-white text-sm sm:text-base font-semibold shadow-xl shadow-black/20 hover:shadow-black/35 hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-7 sm:py-3.5 rounded-full bg-[#087FCB] hover:bg-[#1599ED] text-white text-xs sm:text-base font-semibold shadow-xl shadow-black/20 hover:shadow-black/35 hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
               >
                 <span>{hero.primaryCta.text}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </a>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-sm sm:text-base font-semibold shadow-xl shadow-black/20 hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-base font-semibold shadow-xl shadow-black/20 hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>WhatsApp Us</span>
               </a>
 
               <a
                 href={`tel:${contact.phoneClean}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-sm sm:text-base font-semibold backdrop-blur-md border border-white/35 hover:border-white/60 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 shadow-md"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs sm:text-base font-semibold backdrop-blur-md border border-white/35 hover:border-white/60 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 shadow-md"
               >
-                <Phone className="w-4 h-4 text-[#EAF6FF]" />
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EAF6FF]" />
                 <span>Call Now</span>
               </a>
             </div>
 
-            {/* Slide Pagination Dots & Controls */}
-            <div className="mt-8 flex items-center justify-center sm:justify-start gap-2">
+            {/* Slide Pagination Dots & Controls (at bottom of hero on mobile, inline on tablet/desktop) */}
+            <div className="hidden sm:flex mt-8 items-center justify-start gap-2">
               {slides.map((_, idx) => (
                 <button
                   key={idx}
@@ -126,6 +126,25 @@ export default function Hero() {
 
           <div className="hidden lg:block lg:col-span-5" />
         </div>
+      </div>
+
+      {/* Mobile-only Slide Pagination at the very end of the hero section */}
+      <div className="sm:hidden absolute bottom-9 left-0 right-0 z-10 flex items-center justify-center gap-2">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setActiveSlide(idx)}
+            className={`h-1.5 transition-all duration-300 rounded-full ${
+              activeSlide === idx
+                ? 'w-8 bg-[#1599ED] shadow-sm'
+                : 'w-2 bg-white/40 hover:bg-white/70'
+            }`}
+            aria-label={`Go to background slide ${idx + 1}`}
+          />
+        ))}
+        <span className="text-[11px] text-white/80 ml-2 font-mono">
+          0{activeSlide + 1} / 0{slides.length}
+        </span>
       </div>
     </section>
   );

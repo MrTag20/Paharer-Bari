@@ -227,70 +227,16 @@ export const siteConfig = {
     supportingText:
       "A glimpse of misty Darjeeling mornings, scenic trails, and peaceful moments waiting for you.",
     photos: [
-      {
-        id: "mem-1",
-        title: "Misty Himalayan Mornings",
-        location: "Darjeeling Hills",
-        caption: "Wake up to drifting mountain clouds and crisp Himalayan air.",
-        image:
-          "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=85",
-      },
-      {
-        id: "mem-2",
-        title: "Golden Peak Sunrise",
-        location: "Tiger Hill Viewpoint",
-        caption: "Early morning golden light kissing the eastern Himalayan peaks.",
-        image:
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-3",
-        title: "Emerald Tea Gardens",
-        location: "Darjeeling Tea Estates",
-        caption: "Rolling green tea slopes stretching across serene hill valleys.",
-        image:
-          "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-4",
-        title: "Pine Forest Trails",
-        location: "Bhutia Basti Surroundings",
-        caption: "Quiet morning walks surrounded by tall pines and mountain mist.",
-        image:
-          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-5",
-        title: "Valley Sunset Glow",
-        location: "Darjeeling Ridge",
-        caption: "Warm evening hues settling over the quiet mountain ridges.",
-        image:
-          "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-6",
-        title: "Cozy Hilltop Evenings",
-        location: "Paharer Bari, Darjeeling",
-        caption: "Peaceful nights with hot tea and comforting mountain silence.",
-        image:
-          "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-7",
-        title: "Winding Mountain Roads",
-        location: "NJP to Darjeeling Route",
-        caption: "Scenic drives climbing through clouds from Siliguri & Bagdogra.",
-        image:
-          "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
-      },
-      {
-        id: "mem-8",
-        title: "Himalayan Horizons",
-        location: "Eastern Himalayas",
-        caption: "Unforgettable panoramic views that make every trip timeless.",
-        image:
-          "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
-      },
+      { id: "mem-1", image: "/images/memories/memory-1.jpg" },
+      { id: "mem-2", image: "/images/memories/memory-2.jpg" },
+      { id: "mem-3", image: "/images/memories/memory-3.jpg" },
+      { id: "mem-4", image: "/images/memories/memory-4.jpg" },
+      { id: "mem-5", image: "/images/memories/memory-5.jpg" },
+      { id: "mem-6", image: "/images/memories/memory-6.jpg" },
+      { id: "mem-7", image: "/images/memories/memory-7.jpg" },
+      { id: "mem-8", image: "/images/memories/memory-8.webp" },
+      { id: "mem-9", image: "/images/memories/memory-9.webp" },
+      { id: "mem-10", image: "/images/memories/memory-10.jpg" },
     ],
   },
 
